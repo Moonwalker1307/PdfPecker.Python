@@ -210,6 +210,14 @@ def test_text_order():
         pdfpecker.pdf_to_text(pdf, order="sideways")
 
 
+def test_fold_presentation_forms_option():
+    # Folding changes only Arabic and Hebrew presentation forms, which need a font the tests don't ship; this checks
+    # that the option reaches the library and leaves other text alone.
+    pdf = pdfpecker.html_to_pdf("<p>Plain Latin text</p>")
+    assert "Plain Latin text" in pdfpecker.pdf_to_text(pdf, fold_presentation_forms=True)
+    assert "Plain Latin text" in pdfpecker.pdf_to_text(pdf, fold_presentation_forms=False)
+
+
 def test_redact_pdf(tmp_path):
     pdf = pdfpecker.html_to_pdf("<p>Customer 123456-7890 owes 42 EUR</p><p>Contact Example Customer Ltd.</p>",
                                 creation_date=0)
