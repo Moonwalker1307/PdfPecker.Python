@@ -143,6 +143,7 @@ static class Operations
                 "top_to_bottom" => PdfTextOrder.TopToBottom,
                 _ => throw new ArgumentException("order must be reading or top_to_bottom, not " + order),
             };
+        if (o.Bool("fold_presentation_forms") is { } fold) options.FoldPresentationForms = fold;
         var texts = PdfText.ExtractPages(pdf, options, token);
         return Frames.Write(texts.Select(t => Encoding.UTF8.GetBytes(t.Text)).ToArray());
     }

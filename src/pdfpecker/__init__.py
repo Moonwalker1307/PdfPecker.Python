@@ -168,15 +168,20 @@ def pdf_to_text_pages(
     pages: Optional[Union[str, int, Sequence[int]]] = None,
     password: Optional[str] = None,
     order: str = "reading",
+    fold_presentation_forms: bool = True,
     timeout: Optional[float] = None,
 ) -> List[str]:
     """Extracts the text of each page, in reading order, as one string per page.
 
     order: "reading" (default) follows a tagged PDF's structure tree, and reads columns and boxes set side by side one
         after the other; "top_to_bottom" reads every line from top to bottom across the page, as before 1.24.0.
+    fold_presentation_forms: give the plain letters for Arabic and Hebrew presentation forms (U+FB1D to U+FDFF,
+        U+FE70 to U+FEFC), which fonts made for systems without shaping map their glyphs to, so that the text can be
+        searched (default True; False keeps the characters as the PDF has them).
     """
     raw = _native.invoke("pdf_to_text", _pdf_bytes(pdf), {
-        "pages": _pages(pages), "password": password, "order": order, "timeout": timeout})
+        "pages": _pages(pages), "password": password, "order": order,
+        "fold_presentation_forms": fold_presentation_forms, "timeout": timeout})
     return [page.decode("utf-8") for page in _native.unframe(raw)]
 
 
